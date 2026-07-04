@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Rosettenville Baptist Church</title>
+<meta name="description" content="Rosettenville Baptist Church — worship, community and discipleship in Johannesburg." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #22344B;
+    --blue: #4A6FA5;
+    --blue-soft: #8FAAD1;
+    --blue-pale: #EAF1FA;
+    --white: #FFFFFF;
+    --off-white: #F7FAFD;
+    --line: #DCE6F2;
+    --font-display: 'Cormorant Garamond', serif;
+    --font-body: 'Inter', sans-serif;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--font-body); color: var(--navy); background: var(--white); line-height: 1.65; overflow-x: hidden; }
+  img { display: block; max-width: 100%; }
+  a { color: inherit; text-decoration: none; }
+  .container { max-width: 1180px; margin: 0 auto; padding: 0 2rem; }
+
+  /* HEADER */
+  header { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 1rem 2rem; background: rgba(255,255,255,0.85); backdrop-filter: blur(10px); transition: box-shadow 0.3s, padding 0.3s; }
+  header.scrolled { box-shadow: 0 2px 18px rgba(34,52,75,0.08); padding: 0.7rem 2rem; }
+  .brand { display: flex; align-items: center; gap: 0.9rem; }
+  .brand img { height: 52px; width: 52px; object-fit: contain; transition: height 0.3s, width 0.3s; }
+  header.scrolled .brand img { height: 42px; width: 42px; }
+  .brand-name { font-family: var(--font-display); font-size: 1.35rem; font-weight: 600; color: var(--navy); line-height: 1.15; }
+  nav.nav-links { display: flex; gap: 2.4rem; align-items: center; }
+  nav.nav-links a { font-size: 0.88rem; font-weight: 500; color: var(--navy); opacity: 0.82; transition: opacity 0.2s, color 0.2s; }
+  nav.nav-links a:hover { opacity: 1; color: var(--blue); }
+  .nav-burger { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; }
+  .nav-burger span { width: 24px; height: 2px; background: var(--navy); }
+
+  /* HERO */
+  .hero { position: relative; min-height: 100vh; display: flex; align-items: center; overflow: hidden; }
+  .hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(120deg, rgba(74,111,165,0.55) 0%, rgba(74,111,165,0.28) 55%, rgba(74,111,165,0.15) 100%); }
+  .hero-content { position: relative; z-index: 2; max-width: 620px; padding: 8rem 2rem 3rem; color: #fff; }
+  .hero-verse { font-family: var(--font-display); font-style: italic; font-size: clamp(1.6rem, 3.4vw, 2.5rem); line-height: 1.35; font-weight: 500; text-shadow: 0 2px 20px rgba(0,0,0,0.25); }
+  .hero-cite { font-size: 0.95rem; margin-top: 1.2rem; opacity: 0.9; letter-spacing: 0.02em; }
+  .hero-btn { display: inline-block; margin-top: 2.2rem; background: rgba(255,255,255,0.95); color: var(--blue); padding: 0.85rem 1.8rem; border-radius: 100px; font-weight: 500; font-size: 0.92rem; transition: background 0.2s, transform 0.2s; cursor: pointer; border: none; }
+  .hero-btn:hover { background: #fff; transform: translateY(-2px); }
+
+  /* WELCOME */
+  .welcome { position: relative; padding: 7rem 2rem; text-align: center; overflow: hidden; }
+  .welcome-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .welcome::after { content: ''; position: absolute; inset: 0; background: rgba(234,241,250,0.88); }
+  .welcome-inner { position: relative; z-index: 2; max-width: 720px; margin: 0 auto; }
+  .welcome-title { font-family: var(--font-display); font-size: clamp(2rem, 4vw, 2.8rem); font-weight: 600; color: var(--navy); margin-bottom: 1.4rem; }
+  .welcome-body { font-size: 1.05rem; color: #3d5066; }
+
+  /* MISSION CARDS */
+  .mission { padding: 6.5rem 0; background: var(--off-white); }
+  .mission-head { text-align: center; max-width: 600px; margin: 0 auto 3.5rem; }
+  .mission-eyebrow { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--blue); margin-bottom: 0.8rem; }
+  .mission-title { font-family: var(--font-display); font-size: clamp(1.9rem, 3.4vw, 2.5rem); font-weight: 600; }
+  .mission-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.8rem; }
+  .mission-card { background: var(--white); border-radius: 14px; overflow: hidden; box-shadow: 0 6px 24px rgba(34,52,75,0.06); transition: transform 0.3s, box-shadow 0.3s; }
+  .mission-card:hover { transform: translateY(-6px); box-shadow: 0 18px 40px rgba(34,52,75,0.12); }
+  .mission-card img { width: 100%; height: 180px; object-fit: cover; }
+  .mission-card-body { padding: 1.6rem 1.5rem 1.8rem; }
+  .mission-card h3 { font-family: var(--font-display); font-size: 1.3rem; font-weight: 600; color: var(--navy); margin-bottom: 0.6rem; }
+  .mission-card p { font-size: 0.9rem; color: #52627a; }
+
+  /* LEADERSHIP */
+  .leadership { padding: 7rem 0; }
+  .leadership-head { text-align: center; max-width: 600px; margin: 0 auto 3.5rem; }
+  .leadership-title { font-family: var(--font-display); font-size: clamp(1.9rem, 3.4vw, 2.5rem); font-weight: 600; }
+  .leaders-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; max-width: 900px; margin: 0 auto; }
+  .leader { text-align: center; }
+  .leader-photo { width: 100%; aspect-ratio: 1 / 1; background: var(--blue-pale); border-radius: 16px; display: flex; align-items: center; justify-content: center; color: var(--blue-soft); font-size: 0.85rem; letter-spacing: 0.05em; border: 1px dashed var(--blue-soft); margin-bottom: 1.4rem; }
+  .leader-name { font-family: var(--font-display); font-size: 1.4rem; font-weight: 600; color: var(--navy); }
+  .leader-role { font-size: 0.88rem; color: var(--blue); margin-top: 0.3rem; }
+
+  /* CLOSING SCRIPTURE */
+  .closing { background: linear-gradient(135deg, var(--blue), var(--navy)); color: #fff; padding: 7rem 2rem; text-align: center; }
+  .closing-verse { font-family: var(--font-display); font-size: clamp(2rem, 4.5vw, 3.2rem); font-style: italic; font-weight: 500; max-width: 780px; margin: 0 auto; line-height: 1.3; }
+  .closing-cite { font-size: 0.95rem; margin-top: 1.2rem; opacity: 0.85; }
+  .closing-sub { font-size: 1.02rem; margin-top: 2rem; opacity: 0.92; }
+
+  /* FOOTER */
+  footer { background: var(--navy); color: #fff; padding: 4rem 0 2rem; }
+  .footer-grid { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 3rem; margin-bottom: 3rem; }
+  .footer-brand { font-family: var(--font-display); font-size: 1.5rem; font-weight: 600; margin-bottom: 0.8rem; }
+  .footer-brand-sub { font-size: 0.85rem; opacity: 0.7; max-width: 280px; }
+  .footer-col h4 { font-size: 0.82rem; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.65; margin-bottom: 1rem; }
+  .footer-col p, .footer-col a { display: block; font-size: 0.92rem; opacity: 0.9; margin-bottom: 0.5rem; }
+  .footer-social { display: flex; gap: 1rem; margin-top: 1rem; }
+  .footer-social a { width: 38px; height: 38px; border-radius: 50%; background: rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; transition: background 0.2s; }
+  .footer-social a:hover { background: var(--blue); }
+  .footer-social svg { width: 17px; height: 17px; fill: #fff; }
+  .footer-bottom { border-top: 1px solid rgba(255,255,255,0.15); padding-top: 1.6rem; text-align: center; font-size: 0.82rem; opacity: 0.65; }
+
+  [data-reveal] { opacity: 0; transform: translateY(20px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  [data-reveal].in { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 860px) {
+    nav.nav-links { display: none; }
+    .nav-burger { display: flex; }
+    .mission-grid { grid-template-columns: 1fr 1fr; }
+    .leaders-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+  }
+  @media (max-width: 500px) {
+    .mission-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header id="siteHeader">
+  <div class="brand">
+    <img src="logo.jpg" alt="Rosettenville Baptist Church logo" />
+    <div class="brand-name">Rosettenville<br>Baptist Church</div>
+  </div>
+  <nav class="nav-links">
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#events">Events</a>
+    <a href="#contact">Contact Us</a>
+  </nav>
+  <button class="nav-burger" aria-label="Menu"><span></span><span></span><span></span></button>
+</header>
+
+<section class="hero" id="home">
+  <img src="hero-congregation.jpg" alt="Congregation in worship at Rosettenville Baptist Church" />
+  <div class="hero-content">
+    <p class="hero-verse">"For I know the plans I have for you," declares the Lord, "plans to prosper you and not to harm you, plans to give you hope and a future."</p>
+    <p class="hero-cite">— Jeremiah 29:11</p>
+    <a href="#welcome" class="hero-btn">Learn More</a>
+  </div>
+</section>
+
+<section class="welcome" id="welcome">
+  <img class="welcome-bg" src="https://images.pexels.com/photos/33790740/pexels-photo-33790740.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="Warm church interior" />
+  <div class="welcome-inner" data-reveal>
+    <h2 class="welcome-title">Welcome to Rosettenville Baptist Church</h2>
+    <p class="welcome-body">We warmly welcome you to our church family. Whether you are visiting for the first time or looking for a place to grow spiritually, we pray you experience God's love, grace, and presence. Our desire is to worship Christ, serve our community, and help every believer grow in faith.</p>
+  </div>
+</section>
+
+<section class="mission" id="about">
+  <div class="container">
+    <div class="mission-head" data-reveal>
+      <p class="mission-eyebrow">Our Church Mission</p>
+      <h2 class="mission-title">What we're about</h2>
+    </div>
+    <div class="mission-grid">
+      <div class="mission-card" data-reveal>
+        <img src="card-teach-bible.jpg" alt="Open Bible at sunset by the water" />
+        <div class="mission-card-body">
+          <h3>What We Teach</h3>
+          <p>We teach the life-changing Word of God with faithfulness, helping every believer understand Scripture and live according to God's truth.</p>
+        </div>
+      </div>
+      <div class="mission-card" data-reveal>
+        <img src="card-growing-sprout.jpg" alt="Small sprout growing from an open Bible" />
+        <div class="mission-card-body">
+          <h3>Growing Together</h3>
+          <p>Our church is continually growing through worship, prayer, fellowship, discipleship, and serving our community with love.</p>
+        </div>
+      </div>
+      <div class="mission-card" data-reveal>
+        <img src="card-loving-family.jpg" alt="Family silhouette before a cross" />
+        <div class="mission-card-body">
+          <h3>A Loving Church</h3>
+          <p>We are a welcoming family where everyone is valued, cared for, and encouraged to experience the love of Jesus Christ.</p>
+        </div>
+      </div>
+      <div class="mission-card" data-reveal>
+        <img src="card-disciples-prayer.jpg" alt="Group of men praying together" />
+        <div class="mission-card-body">
+          <h3>Making Disciples</h3>
+          <p>Our mission is to disciple believers, equip leaders, and encourage every person to follow Christ wholeheartedly.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="leadership">
+  <div class="container">
+    <div class="leadership-head" data-reveal>
+      <p class="mission-eyebrow">Our Leadership</p>
+      <h2 class="leadership-title">Meet our pastors</h2>
+    </div>
+    <div class="leaders-grid">
+      <div class="leader" data-reveal>
+        <div class="leader-photo">Photo coming soon</div>
+        <div class="leader-name">Rev. Michael Lear</div>
+        <div class="leader-role">Senior Pastor</div>
+      </div>
+      <div class="leader" data-reveal>
+        <div class="leader-photo">Photo coming soon</div>
+        <div class="leader-name">Pastor Rev. Djuka Jean Djicain Monzambe</div>
+        <div class="leader-role">French Pastor</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="closing">
+  <p class="closing-verse" data-reveal>"Let all that you do be done in love."</p>
+  <p class="closing-cite" data-reveal>— 1 Corinthians 16:14</p>
+  <p class="closing-sub" data-reveal>We look forward to welcoming you to worship with us.</p>
+</section>
+
+<footer id="contact">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">Rosettenville<br>Baptist Church</div>
+        <p class="footer-brand-sub">A welcoming family worshipping Christ and serving our community in Johannesburg.</p>
+        <div class="footer-social">
+          <a href="#" title="Facebook"><svg viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.1 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"/></svg></a>
+          <a href="#" title="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 3.25.15 4.77 1.69 4.92 4.92.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.15 3.23-1.66 4.77-4.92 4.92-1.27.06-1.64.07-4.85.07s-3.58-.01-4.85-.07c-3.26-.15-4.77-1.7-4.92-4.92-.06-1.27-.07-1.65-.07-4.85s.01-3.58.07-4.85C2.38 3.9 3.9 2.38 7.15 2.23 8.42 2.17 8.8 2.16 12 2.16zM12 0C8.74 0 8.33.01 7.05.07 2.7.27.27 2.7.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.2 4.36 2.62 6.78 6.98 6.98C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c4.35-.2 6.78-2.62 6.98-6.98.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.2-4.35-2.62-6.78-6.98-6.98C15.67.01 15.26 0 12 0zm0 5.84A6.16 6.16 0 1 0 18.16 12 6.16 6.16 0 0 0 12 5.84zM12 16a4 4 0 1 1 4-4 4 4 0 0 1-4 4zm6.41-10.85a1.44 1.44 0 1 0 1.44 1.44 1.44 1.44 0 0 0-1.44-1.44z"/></svg></a>
+          <a href="#" title="YouTube"><svg viewBox="0 0 24 24"><path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.51 3.5 12 3.5 12 3.5s-7.51 0-9.38.55A3.02 3.02 0 0 0 .5 6.19 31.6 31.6 0 0 0 0 12a31.6 31.6 0 0 0 .5 5.81 3.02 3.02 0 0 0 2.12 2.14c1.87.55 9.38.55 9.38.55s7.51 0 9.38-.55a3.02 3.02 0 0 0 2.12-2.14A31.6 31.6 0 0 0 24 12a31.6 31.6 0 0 0-.5-5.81zM9.6 15.6V8.4l6.27 3.6z"/></svg></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <p>info@rosettenvillebaptist.co.za</p>
+        <p>+27 11 000 0000</p>
+        <p>Rosettenville, Johannesburg, Gauteng</p>
+      </div>
+      <div class="footer-col">
+        <h4>Service Times</h4>
+        <p>Sunday Morning — 09:00</p>
+        <p>Sunday Evening — 17:30</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © <span id="year"></span> Rosettenville Baptist Church. All rights reserved.
+    </div>
+  </div>
+</footer>
+
+<script>
+  const header = document.getElementById('siteHeader');
+  window.addEventListener('scroll', () => header.classList.toggle('scrolled', window.scrollY > 30));
+
+  const revealEls = document.querySelectorAll('[data-reveal]');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => io.observe(el));
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
